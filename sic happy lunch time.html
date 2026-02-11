@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>세아혁신센터 런치포털 - 오늘의 점심 추천</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;800&display=swap');
+        body { font-family: 'Pretendard', sans-serif; }
+        .animate-spin-custom { animation: spin 1s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        html { scroll-behavior: smooth; }
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="bg-blue-600 p-2 rounded-lg">
+                        <i data-lucide="utensils" class="text-white w-5 h-5"></i>
+                    </div>
+                    <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-indigo-600">
+                        세아혁신센터 런치포털
+                    </span>
+                </div>
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-500">
+                    <a href="#" class="text-blue-600">홈</a>
+                    <a href="#" class="hover:text-slate-900">맛집 지도</a>
+                    <a href="#" class="hover:text-slate-900">혁신센터 소식</a>
+                    <button class="bg-slate-900 text-white px-5 py-2.5 rounded-full font-bold hover:bg-slate-800 transition-all shadow-lg shadow-slate-200">
+                        로그인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-16 pb-24 lg:pt-24 lg:pb-32 bg-white">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-bold mb-6">
+                <i data-lucide="bell" class="w-3 h-3"></i>
+                세아 혁신센터 센터원 전용 서비스
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight leading-tight">
+                오늘 점심 고민, <br />
+                <span class="text-blue-600">스마트하게 끝내세요.</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-lg text-slate-500 mb-10 leading-relaxed">
+                센터원분들에게 평점, 거리, 날씨, 예산까지 분석하여 <br />
+                최적화된 식당 3곳을 매일 추천해 드립니다.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#selector" class="w-full sm:w-auto px-10 py-4 bg-blue-600 text-white rounded-2xl font-bold shadow-xl shadow-blue-200 hover:bg-blue-700 hover:-translate-y-1 transition-all">
+                    지금 추천받기
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-10 pb-20">
+        
+        <!-- Selector Card -->
+        <div id="selector" class="bg-white rounded-3xl shadow-2xl border border-slate-100 p-6 md:p-10 mb-12">
+            <div class="flex flex-col lg:flex-row gap-10 items-stretch">
+                <div class="flex-1 space-y-8">
+                    <!-- Weather -->
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 mb-5 flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-black">1</span>
+                            지금 바깥 날씨는 어떤가요?
+                        </h2>
+                        <div id="weather-options" class="grid grid-cols-3 sm:grid-cols-5 gap-3"></div>
+                    </div>
+
+                    <!-- Category -->
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 mb-5 flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-black">2</span>
+                            선호하는 음식 카테고리가 있나요?
+                        </h2>
+                        <div id="category-options" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 mb-5 flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-black">3</span>
+                            오늘의 점심 예산은 얼마인가요?(1인당 평균 가격)
+                        </h2>
+                        <div id="price-options" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+
+                <!-- Recommendation Action -->
+                <div class="w-full lg:w-72 flex">
+                    <button id="recommend-btn" class="w-full bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-3xl font-black text-xl shadow-xl shadow-blue-200 flex flex-col items-center justify-center gap-4 transition-all hover:brightness-110 active:scale-95 p-8">
+                        <i id="btn-icon" data-lucide="refresh-cw" class="w-8 h-8"></i>
+                        <span id="btn-text">메뉴 추천받기</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results-section" class="scroll-mt-24 mb-20 hidden">
+            <div class="mb-10 px-2 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+                <div>
+                    <h2 class="text-3xl font-black text-slate-900 mb-2">오늘의 엄선 맛집 TOP 3</h2>
+                    <p class="text-slate-500 font-medium italic underline decoration-blue-200 underline-offset-4">센터원들을 위한 평점, 거리, 날씨 및 가격 맞춤 최고의 선택입니다.</p>
+                </div>
+                <div class="text-right">
+                    <span id="result-meta" class="text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full uppercase tracking-widest"></span>
+                </div>
+            </div>
+            <div id="recommendations-container" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+        </div>
+    </main>
+
+    <footer class="bg-slate-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex justify-center gap-2 mb-4 opacity-50">
+                <i data-lucide="utensils" class="w-4 h-4"></i>
+                <i data-lucide="heart" class="w-4 h-4"></i>
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+            </div>
+            <p class="text-slate-500 text-sm font-bold uppercase tracking-widest">© 2026 SeAH INNOVATION CENTER. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA (51 Restaurants with Price info) ---
+        const RESTAURANT_DATA = [
+            { id: 1, name: "백채 김치찌개", menu: "김치찌개, 계란말이", category: "한식", rating: 4.3, distance: 250, avg_price: 10000, min_price: 9000, max_price: 11000, description: "4명 시 김치찌개 3인분 + 계란말이 추천" },
+            { id: 2, name: "각시보쌈", menu: "각시정식", category: "한식", rating: 4.4, distance: 300, avg_price: 12500, min_price: 10000, max_price: 15000, description: "정갈한 보쌈 정식이 인기 있는 곳" },
+            { id: 3, name: "가츠신", menu: "제주 흑돼지 안심카츠", category: "일식", rating: 4.5, distance: 450, avg_price: 14000, min_price: 12000, max_price: 16000, description: "두툼하고 부드러운 제주 흑돼지 돈카츠" },
+            { id: 4, name: "우엔", menu: "매운 양지 곱창 쌀국수", category: "기타", rating: 4.2, distance: 350, avg_price: 12000, min_price: 10000, max_price: 14000, description: "얼큰한 곱창 쌀국수가 일품인 베트남 음식점" },
+            { id: 5, name: "자자", menu: "짬뽕, 짜장", category: "중식", rating: 4.1, distance: 200, avg_price: 10000, min_price: 8000, max_price: 12000, description: "기본에 충실한 깔끔한 중식당" },
+            { id: 6, name: "오레노라멘", menu: "토리빠이탄 라멘", category: "일식", rating: 4.6, distance: 550, avg_price: 12000, min_price: 11000, max_price: 13000, description: "미쉐린 가이드 선정, 진한 닭 육수 라멘" },
+            { id: 7, name: "합정순대국", menu: "순댓국", category: "한식", rating: 4.3, distance: 150, avg_price: 10000, min_price: 9000, max_price: 11000, description: "깊은 국물 맛의 노포 느낌 순대국" },
+            { id: 8, name: "다북어국", menu: "북어국, 황태구이", category: "한식", rating: 4.2, distance: 280, avg_price: 10500, min_price: 9000, max_price: 12000, description: "해장에 최고인 맑은 북어국" },
+            { id: 9, name: "양화주택", menu: "김치찜, 낙지볶음", category: "한식", rating: 4.4, distance: 320, avg_price: 14000, min_price: 10000, max_price: 18000, description: "퓨전 한식 스타일의 든든한 한 끼" },
+            { id: 10, name: "더기와", menu: "소불고기/꼬막 정식", category: "한식", rating: 4.3, distance: 400, avg_price: 13500, min_price: 11000, max_price: 16000, description: "다양한 정식 메뉴가 있는 깔끔한 한식당" },
+            { id: 11, name: "침사추이누들", menu: "홍콩식 우육탕면", category: "중식", rating: 4.4, distance: 500, avg_price: 10750, min_price: 9500, max_price: 12000, description: "홍콩 현지의 맛을 느낄 수 있는 우육면" },
+            { id: 12, name: "홍홍", menu: "짬뽕, 볶음밥", category: "중식", rating: 4.1, distance: 420, avg_price: 9500, min_price: 8000, max_price: 11000, description: "불맛 나는 짬뽕이 유명한 곳" },
+            { id: 13, name: "마포오리농장", menu: "오리곰탕, 훈제정식", category: "한식", rating: 4.2, distance: 600, avg_price: 16000, min_price: 12000, max_price: 20000, description: "보양식으로 좋은 다양한 오리 요리" },
+            { id: 14, name: "든든덮밥", menu: "불항정덮밥, 간장항정덮밥", category: "한식", rating: 4.3, distance: 220, avg_price: 10750, min_price: 9500, max_price: 12000, description: "불항정 맛있으나 매움 주의" },
+            { id: 15, name: "온복비빔국수", menu: "밀면, 비빔국수", category: "한식", rating: 4.2, distance: 380, avg_price: 9000, min_price: 8000, max_price: 10000, description: "새콤달콤한 양념의 국수 전문점" },
+            { id: 16, name: "쿠이신보", menu: "야키토리, 가라아게", category: "일식", rating: 4.5, distance: 500, avg_price: 20000, min_price: 15000, max_price: 25000, description: "정통 일본식 꼬치구이 전문점" },
+            { id: 17, name: "마루돈까스", menu: "안심까스, 등심까스", category: "일식", rating: 4.3, distance: 310, avg_price: 13000, min_price: 11000, max_price: 15000, description: "겉바속촉의 정석 돈까스" },
+            { id: 18, name: "옥동식", menu: "돼지곰탕", category: "한식", rating: 4.7, distance: 650, avg_price: 12000, min_price: 10000, max_price: 14000, description: "맑은 국물의 프리미엄 돼지곰탕" },
+            { id: 19, name: "카와카츠", menu: "로스카츠, 히레카츠", category: "일식", rating: 4.6, distance: 700, avg_price: 15500, min_price: 13000, max_price: 18000, description: "숙성 고기를 사용한 고퀄리티 돈카츠" },
+            { id: 20, name: "남북통일", menu: "평양만두국", category: "한식", rating: 4.2, distance: 480, avg_price: 12000, min_price: 11000, max_price: 13000, description: "담백한 이북식 만두 전문점" },
+            { id: 21, name: "담택", menu: "시오라멘", category: "일식", rating: 4.6, distance: 520, avg_price: 11000, min_price: 10000, max_price: 12000, description: "깔끔한 소금 베이스의 라멘 맛집" },
+            { id: 22, name: "합정옥", menu: "곰탕, 수육", category: "한식", rating: 4.4, distance: 400, avg_price: 14000, min_price: 12000, max_price: 16000, description: "깊고 진한 맛의 전통 곰탕" },
+            { id: 23, name: "마산달래아구찜", menu: "아구찜", category: "한식", rating: 4.1, distance: 450, avg_price: 20000, min_price: 15000, max_price: 25000, description: "매콤하고 푸짐한 아구찜 (점심 특선 기준)" },
+            { id: 24, name: "우동카덴", menu: "붓카케우동", category: "일식", rating: 4.5, distance: 800, avg_price: 16500, min_price: 10000, max_price: 23000, description: "정호영 셰프의 유명 우동 전문점" },
+            { id: 25, name: "크레이지카츠", menu: "특로스카츠", category: "일식", rating: 4.5, distance: 600, avg_price: 15000, min_price: 12000, max_price: 18000, description: "합정에서 손꼽히는 돈카츠 명소" },
+            { id: 26, name: "함반", menu: "함박스테이크 정식", category: "일식", rating: 4.6, distance: 350, avg_price: 16000, min_price: 14000, max_price: 18000, description: "숯불에 구운 수제 함박스테이크" },
+            { id: 27, name: "세상의끝라멘", menu: "쇼유라멘", category: "일식", rating: 4.4, distance: 280, avg_price: 11250, min_price: 9500, max_price: 13000, description: "다양한 간장 베이스의 라멘 전문점" },
+            { id: 28, name: "바다회사랑", menu: "대방어회", category: "일식", rating: 4.4, distance: 900, avg_price: 32500, min_price: 25000, max_price: 40000, description: "겨울철 대방어 웨이팅 맛집 (인당 기준)" },
+            { id: 29, name: "지리", menu: "지리산 흑돼지 요리", category: "한식", rating: 4.5, distance: 330, avg_price: 26500, min_price: 18000, max_price: 35000, description: "지리산 식재료를 활용한 프리미엄 한식" },
+            { id: 30, name: "라무진", menu: "양갈비", category: "기타", rating: 4.5, distance: 400, avg_price: 31500, min_price: 28000, max_price: 35000, description: "직원이 구워주는 고급 양갈비" },
+            { id: 31, name: "잇텐고", menu: "바질라멘", category: "일식", rating: 4.3, distance: 550, avg_price: 11500, min_price: 10000, max_price: 13000, description: "독특한 초록색 바질 라멘이 시그니처" },
+            { id: 32, name: "스파카나폴리", menu: "나폴리 화덕피자", category: "양식", rating: 4.6, distance: 380, avg_price: 22000, min_price: 18000, max_price: 26000, description: "세계 대회 우승 경력의 화덕피자" },
+            { id: 33, name: "구락", menu: "스시 코스", category: "일식", rating: 4.4, distance: 290, avg_price: 22500, min_price: 15000, max_price: 30000, description: "가성비 좋은 스시 오마카세 느낌" },
+            { id: 34, name: "스미비부타동", menu: "부타동", category: "일식", rating: 4.4, distance: 420, avg_price: 11500, min_price: 10000, max_price: 13000, description: "숯불 향 가득한 일본식 돼지고기 덮밥" },
+            { id: 35, name: "고향집", menu: "칼국수, 수제비", category: "한식", rating: 4.1, distance: 500, avg_price: 9000, min_price: 8000, max_price: 10000, description: "정겨운 손칼국수 전문점" },
+            { id: 36, name: "합정광안리", menu: "육사시미, 연어", category: "일식", rating: 4.3, distance: 450, avg_price: 27500, min_price: 20000, max_price: 35000, description: "신선한 회와 육사시미 조합" },
+            { id: 37, name: "우미제", menu: "한우 구이", category: "한식", rating: 4.5, distance: 300, avg_price: 40000, min_price: 30000, max_price: 50000, description: "질 좋은 한우를 즐길 수 있는 곳" },
+            { id: 38, name: "미쉐린 칼국수", menu: "버섯매운칼국수", category: "한식", rating: 4.2, distance: 350, avg_price: 10000, min_price: 9000, max_price: 11000, description: "얼큰한 버섯 칼국수와 볶음밥" },
+            { id: 39, name: "윤씨밀방", menu: "함박스테이크, 파스타", category: "양식", rating: 4.3, distance: 850, avg_price: 12500, min_price: 10000, max_price: 15000, description: "홍대 감성의 가성비 함박 맛집" },
+            { id: 40, name: "정무관", menu: "숙성사시미", category: "일식", rating: 4.4, distance: 400, avg_price: 26500, min_price: 18000, max_price: 35000, description: "분위기 좋은 숙성회 전문 이자카야" },
+            { id: 41, name: "멘야준", menu: "시오라멘", category: "일식", rating: 4.5, distance: 600, avg_price: 11500, min_price: 10000, max_price: 13000, description: "깔끔하고 깊은 맛의 라멘" },
+            { id: 42, name: "쿠치나후", menu: "스테이크, 파스타", category: "양식", rating: 4.4, distance: 350, avg_price: 40000, min_price: 25000, max_price: 55000, description: "세아타워 근처 조용한 이탈리안 레스토랑" },
+            { id: 43, name: "델리인디아", menu: "커리, 난", category: "양식", rating: 4.5, distance: 420, avg_price: 15500, min_price: 13000, max_price: 18000, description: "현지인이 운영하는 인도 커리 전문점" },
+            { id: 44, name: "파사주", menu: "프렌치 어니언 스프", category: "양식", rating: 4.6, distance: 500, avg_price: 35000, min_price: 25000, max_price: 45000, description: "합정에서 즐기는 정통 프랑스 요리" },
+            { id: 45, name: "피자네버슬립스", menu: "페퍼로니 피자", category: "양식", rating: 4.3, distance: 480, avg_price: 30500, min_price: 26000, max_price: 35000, description: "화려한 비주얼의 토핑 가득한 피자" },
+            { id: 46, name: "오스테리아 샘킴", menu: "멜란자네, 파스타", category: "양식", rating: 4.4, distance: 550, avg_price: 35000, min_price: 25000, max_price: 45000, description: "샘킴 셰프가 운영하는 이탈리안 레스토랑" },
+            { id: 47, name: "심플리타이", menu: "팟타이, 푸팟퐁커리", category: "동남아", rating: 4.4, distance: 400, avg_price: 15000, min_price: 12000, max_price: 18000, description: "정통 태국 요리를 선보이는 곳" },
+            { id: 48, name: "미분당", menu: "차돌박이 쌀국수", category: "동남아", rating: 4.6, distance: 300, avg_price: 11250, min_price: 10000, max_price: 12500, description: "조용한 분위기에서 즐기는 베트남 쌀국수" },
+            { id: 49, name: "리틀파파포", menu: "양지 쌀국수", category: "동남아", rating: 4.3, distance: 450, avg_price: 12000, min_price: 10000, max_price: 14000, description: "진한 국물 맛이 일품인 쌀국수 전문점" },
+            { id: 50, name: "안녕베트남", menu: "분짜, 반미", category: "동남아", rating: 4.2, distance: 600, avg_price: 13000, min_price: 10000, max_price: 16000, description: "베트남 현지 야시장 느낌의 식당" },
+            { id: 51, name: "라오상하이", menu: "딤섬, 샤오롱바오", category: "동남아", rating: 4.3, distance: 500, avg_price: 11500, min_price: 8000, max_price: 15000, description: "다양한 종류의 딤섬과 차를 즐길 수 있는 곳" }
+        ];
+
+        const WEATHER_OPTIONS = [
+            { id: 'sunny', label: '맑음', icon: 'sun', pref: ['일식', '양식', '기타'] },
+            { id: 'rainy', label: '비/흐림', icon: 'cloud-rain', pref: ['한식', '중식', '동남아'] },
+            { id: 'snowy', label: '눈', icon: 'snowflake', pref: ['한식', '일식'] },
+            { id: 'hot', label: '무더위', icon: 'thermometer-sun', pref: ['일식', '동남아', '기타'] },
+            { id: 'cold', label: '한파', icon: 'wind', pref: ['한식', '중식', '양식'] },
+        ];
+
+        const CATEGORIES = ["전체", "한식", "일식", "중식", "양식", "동남아", "기타"];
+
+        const PRICE_RANGES = [
+            { id: 'all', label: '전체', min: 0, max: 999999 },
+            { id: 'low', label: '1만원 이하', min: 0, max: 10000 },
+            { id: 'mid-low', label: '1만원~1.5만원', min: 10001, max: 15000 },
+            { id: 'mid-high', label: '1.5만원~2만원', min: 15001, max: 20000 },
+            { id: 'high', label: '2만원 초과', min: 20001, max: 999999 },
+        ];
+
+        // --- STATE ---
+        let selectedWeather = 'sunny';
+        let selectedCategory = '전체';
+        let selectedPriceRange = 'all';
+
+        // --- RENDER FUNCTIONS ---
+        function renderWeather() {
+            const container = document.getElementById('weather-options');
+            container.innerHTML = WEATHER_OPTIONS.map(weather => `
+                <button onclick="setWeather('${weather.id}')" class="flex flex-col items-center justify-center p-4 rounded-2xl border transition-all ${
+                    selectedWeather === weather.id
+                        ? 'bg-blue-600 border-blue-600 text-white ring-4 ring-blue-100 shadow-lg scale-105'
+                        : 'bg-slate-50 border-slate-100 text-slate-600 hover:bg-white hover:border-blue-200 shadow-sm'
+                }">
+                    <div class="mb-2"><i data-lucide="${weather.icon}" class="w-5 h-5"></i></div>
+                    <span class="text-xs font-bold">${weather.label}</span>
+                </button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('category-options');
+            container.innerHTML = CATEGORIES.map(cat => `
+                <button onclick="setCategory('${cat}')" class="px-6 py-3 rounded-xl border text-sm font-bold transition-all ${
+                    selectedCategory === cat
+                        ? 'bg-slate-900 border-slate-900 text-white shadow-lg'
+                        : 'bg-white border-slate-200 text-slate-600 hover:border-slate-400'
+                }">
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        function renderPriceRanges() {
+            const container = document.getElementById('price-options');
+            container.innerHTML = PRICE_RANGES.map(range => `
+                <button onclick="setPriceRange('${range.id}')" class="px-5 py-3 rounded-xl border text-sm font-bold transition-all ${
+                    selectedPriceRange === range.id
+                        ? 'bg-emerald-600 border-emerald-600 text-white shadow-lg'
+                        : 'bg-white border-slate-200 text-slate-600 hover:border-emerald-400'
+                }">
+                    ${range.label}
+                </button>
+            `).join('');
+        }
+
+        // --- ACTIONS ---
+        window.setWeather = (id) => { selectedWeather = id; renderWeather(); };
+        window.setCategory = (cat) => { selectedCategory = cat; renderCategories(); };
+        window.setPriceRange = (id) => { selectedPriceRange = id; renderPriceRanges(); };
+
+        document.getElementById('recommend-btn').addEventListener('click', () => {
+            const btnIcon = document.getElementById('btn-icon');
+            const btnText = document.getElementById('btn-text');
+            
+            btnIcon.classList.add('animate-spin-custom');
+            btnText.innerText = '분석 중...';
+
+            setTimeout(() => {
+                const results = generateRecommendations();
+                displayResults(results);
+                
+                btnIcon.classList.remove('animate-spin-custom');
+                btnText.innerText = '메뉴 추천받기';
+                
+                const resultsSection = document.getElementById('results-section');
+                resultsSection.classList.remove('hidden');
+                
+                const weatherObj = WEATHER_OPTIONS.find(w => w.id === selectedWeather);
+                const priceObj = PRICE_RANGES.find(p => p.id === selectedPriceRange);
+                document.getElementById('result-meta').innerText = `${weatherObj.label} 날씨 | ${priceObj.label} 맞춤 추천`;
+                
+                const offset = 80;
+                const bodyRect = document.body.getBoundingClientRect().top;
+                const elementRect = resultsSection.getBoundingClientRect().top;
+                const offsetPosition = (elementRect - bodyRect) - offset;
+
+                window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+            }, 800);
+        });
+
+        function generateRecommendations() {
+            let scoredList = RESTAURANT_DATA.map(rest => {
+                let score = 0;
+                
+                // 1. Rating Score
+                score += (rest.rating - 4) * 30;
+                
+                // 2. Distance Score
+                score += Math.max(0, (1000 - rest.distance) / 30); 
+                
+                // 3. Weather Preference
+                const weatherObj = WEATHER_OPTIONS.find(w => w.id === selectedWeather);
+                if (weatherObj.pref.includes(rest.category)) score += 20;
+
+                // 4. Hard Filters via Scoring (Price & Category)
+                const priceObj = PRICE_RANGES.find(p => p.id === selectedPriceRange);
+                const matchesPrice = rest.avg_price >= priceObj.min && rest.avg_price <= priceObj.max;
+                const matchesCat = selectedCategory === '전체' || rest.category === selectedCategory;
+
+                if (matchesPrice && matchesCat) {
+                    score += 500; // Boost qualifying restaurants
+                } else if (!matchesPrice || !matchesCat) {
+                    score -= 1000; // Penalize non-matching
+                }
+                
+                score += Math.random() * 15;
+                return { ...rest, score };
+            });
+
+            return scoredList.sort((a, b) => b.score - a.score).slice(0, 3);
+        }
+
+        function displayResults(data) {
+            const container = document.getElementById('recommendations-container');
+            if (data[0].score < 0) {
+                container.innerHTML = `<div class="col-span-1 md:col-span-3 py-20 text-center bg-white rounded-3xl border border-dashed border-slate-200">
+                    <i data-lucide="info" class="w-12 h-12 text-slate-300 mx-auto mb-4"></i>
+                    <p class="text-slate-500 font-bold">선택하신 조건에 맞는 식당이 없습니다.<br><span class="text-sm font-medium">카테고리나 가격대를 변경해 보세요.</span></p>
+                </div>`;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = data.map((rest, idx) => {
+                const walkTime = Math.ceil(rest.distance / 65);
+                return `
+                <div class="group bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm hover:shadow-2xl transition-all relative overflow-hidden flex flex-col ${
+                    idx === 0 ? 'ring-4 ring-blue-500 ring-offset-4' : ''
+                }">
+                    ${idx === 0 ? '<div class="absolute top-0 right-0 bg-blue-600 text-white px-6 py-1.5 rounded-bl-2xl text-[10px] font-black uppercase tracking-widest animate-pulse">Best Pick</div>' : ''}
+                    
+                    <div class="mb-6 flex justify-between items-start">
+                        <div class="space-y-1">
+                            <div class="inline-block px-2.5 py-0.5 rounded-lg bg-blue-50 text-blue-600 text-[10px] font-black tracking-widest mb-1 uppercase">${rest.category}</div>
+                            <h3 class="text-2xl font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors">${rest.name}</h3>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-amber-50 px-3 py-1.5 rounded-xl text-amber-600 shadow-sm border border-amber-100">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <span class="text-sm font-black">${rest.rating}</span>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-500 mb-8 leading-relaxed italic text-sm flex-grow font-medium">"${rest.description}"</p>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-all"><i data-lucide="wallet" class="w-5 h-5"></i></div>
+                            <div>
+                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">평균 가격</p>
+                                <p class="font-extrabold text-emerald-700">${rest.avg_price.toLocaleString()}원 <span class="text-[10px] font-medium text-slate-400">(${rest.min_price.toLocaleString()}~${rest.max_price.toLocaleString()})</span></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-blue-50 group-hover:text-blue-500 transition-colors"><i data-lucide="utensils" class="w-5 h-5"></i></div>
+                            <div>
+                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">추천 메뉴</p>
+                                <p class="font-bold text-slate-700">${rest.menu}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-blue-50 group-hover:text-blue-500 transition-colors"><i data-lucide="navigation" class="w-5 h-5"></i></div>
+                            <div>
+                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">도보 거리</p>
+                                <p class="font-bold text-slate-700">${walkTime}분 (${rest.distance}m)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="w-full py-4 bg-slate-900 text-white rounded-2xl text-sm font-bold hover:bg-slate-800 transition-all shadow-lg flex items-center justify-center gap-2 active:scale-95">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        길찾기 / 상세정보
+                    </button>
+                </div>
+            `}).join('');
+            lucide.createIcons();
+        }
+
+        // INIT
+        window.onload = () => {
+            renderWeather();
+            renderCategories();
+            renderPriceRanges();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
